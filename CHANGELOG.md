@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.2
+
+ - dependencies: d3-array 3.2.4 and d3-geo 3.1.1 ( same as twmapadv ). 0.0.1 asked for 3.2.5 / 3.1.2, which the site does not serve, so it could not load there
+ - Taiwan's point of view ( `pov: twn` ): mainland China and Taiwan are kept apart. Natural Earth draws the mainland as part of Taiwan in this view; now areas on the mainland follow China's view, and the islands ( Senkaku, Spratly ) stay with Taiwan
+
 ## v0.0.1
 
  - init release: world map ported from usmapadv ( map / cartogram / bubble / pie / 3D, same config ). Countries ( `level: world` ), continents or UN subregions over countries ( `continent` / `subregion` ), or the countries of one continent or subregion ( `continent/<name>` )

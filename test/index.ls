@@ -100,6 +100,8 @@ mctest.suite do
     # ---- 觀點: 台灣、藏南、克里米亞的歸屬
     * name: "pov:tlc", data: \world, steps: [has-shape(\TWN, true)]
     * name: "pov:chn", config: {pov: \chn}, data: \world, steps: [has-shape(\TWN, false), has-shape(\CHN, true)]
+    # 台灣觀點: 中國大陸與台灣分開 ( 見 tool/map.js )
+    * name: "pov:twn", config: {pov: \twn}, data: \world, steps: [has-shape(\TWN, true), has-shape(\CHN, true)]
     * name: "pov:ind", config: {pov: \ind}, data: \world
     * name: "pov:rus", config: {pov: \rus}, data: \world
     # ---- 名稱與代碼的寫法

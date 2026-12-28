@@ -1,6 +1,6 @@
 {
   "name": "@makechart/worldmapadv",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "world map: countries, continents / regions, runtime projection, disputed areas by point of view",
   "scripts": {
     "build": "./build",

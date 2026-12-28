@@ -90,6 +90,10 @@ const run = (cmd) => mapshaper.runCommands(cmd);
     const own = {};
     for (const s of f.properties.own || []) { const i = s.indexOf(':'); own[s.slice(0, i)] = s.slice(i + 1); }
     const v = names.map((p) => (own[p] == null ? '' : own[p]));
+    // 台灣觀點 ( 依中華民國憲法 ) 把中國大陸也畫給台灣. 中國與台灣先分開: 大陸上的 ( 實際控制版屬於中國、印度、不丹的 )
+    // 改依中國觀點的歸屬; 島嶼 ( 釣魚台、南沙群島 ) 是台灣自己的主張, 照原樣
+    const it = names.indexOf('twn'), ic = names.indexOf('chn');
+    if (v[it] === 'TWN' && ['CHN', 'IND', 'BTN'].includes(v[0])) v[it] = v[ic];
     const key = v.join(',');
     sigs[key] = sigs[key] || v;
     f.properties = { sig: key };

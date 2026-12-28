@@ -6,8 +6,8 @@ module.exports =
     # 地圖檔是 topojson, 經緯度 ( tool/map.js ). 執行時依設定投影 ( d3-geo, 它要 d3-array ), 其餘 ( 變形、立體、泡泡 ) 都自己算
     dependencies: [
     * name: \topojson-client, version: "3.1.0", path: "dist/topojson-client.min.js", async: false
-    * name: \d3-array, version: "3.2.5", path: "dist/d3-array.min.js", async: false
-    * name: \d3-geo, version: "3.1.2", path: "dist/d3-geo.min.js", async: false
+    * name: \d3-array, version: "3.2.4", path: "dist/d3-array.min.js", async: false
+    * name: \d3-geo, version: "3.1.1", path: "dist/d3-geo.min.js", async: false
     ]
     i18n:
       "zh-TW":
