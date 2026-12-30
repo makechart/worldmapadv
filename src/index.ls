@@ -70,7 +70,7 @@ metrics = (polys) ->
 
 clone = (polys) -> polys.map (p) -> p.map (r) -> r.map (q) -> [q.0, q.1]
 
-# 主體: 不含遠方的小塊 ( 歐洲的法屬圭亞那 ). 佔總面積 1% 以上的算主體; 其他的中心要在主體範圍往外擴 25% 以內
+# 主體: 不含遠方的小塊 ( 西歐的法屬圭亞那 ). 面積有最大那塊 25% 以上的算主體; 其他的中心要在主體範圍往外擴 50% 以內
 core = (polys) ->
   oa = (p) -> Math.abs ring-area(p.0)
   total = polys.reduce ((a, p) -> a + oa(p)), 0
@@ -78,12 +78,13 @@ core = (polys) ->
     b = [Infinity, Infinity, -Infinity, -Infinity]
     for p in ps => for q in p.0 => b := [b.0 <? q.0, b.1 <? q.1, b.2 >? q.0, b.3 >? q.1]
     b
-  big = polys.filter (p) -> oa(p) >= total * 0.01
+  amax = Math.max.apply null, [0] ++ polys.map(oa)
+  big = polys.filter (p) -> oa(p) >= amax * 0.25
   if !big.length => return polys
   B = bb big
-  [mx, my] = [(B.2 - B.0) * 0.25, (B.3 - B.1) * 0.25]
+  [mx, my] = [(B.2 - B.0) * 0.5, (B.3 - B.1) * 0.5]
   polys.filter (p) ->
-    if oa(p) >= total * 0.01 => return true
+    if oa(p) >= amax * 0.25 => return true
     c = bb [p]
     [x, y] = [(c.0 + c.2) / 2, (c.1 + c.3) / 2]
     x >= B.0 - mx and x <= B.2 + mx and y >= B.1 - my and y <= B.3 + my
@@ -967,6 +968,7 @@ mod = ({context, t, data, manager, cls}) ->
     @legend.config @cfg.legend
     @local.geo!
     @local.prepare!
+    @local.scale-width!
     @legend.update false
     @layout.update false
     @box = @layout.get-box \view
@@ -1810,6 +1812,47 @@ mod = ({context, t, data, manager, cls}) ->
       @_bubble.map
 
     # 數值的色條 ( 連續 / 分級; 雙極時標出中點 )
+    # 色條右側 ( 直的 ) 要放得下刻度字 ( 例如 2.08MUSD ): 先量最寬的那個, 撐開 scale 格子. 橫的 ( bottom ) 不用
+    scale-width: ->
+      n = @layout.get-node(\scale).querySelector('div')
+      if !n => return
+      n.style.width = ''
+      if !@show-scale or @cfg.legend.position == \bottom => return
+      texts = @local.scale-texts!
+      if !texts.length => return
+      g = @g.scale
+      g.textContent = ''
+      w = Math.max.apply null, texts.map (txt) ->
+        t = mk g, \text
+        t.textContent = txt
+        t.setAttribute \font-size, '0.75em'
+        t.getComputedTextLength!
+      g.textContent = ''
+      # 色條 10px + 間距 4px + 字 + 留白
+      em = parseFloat(getComputedStyle(n).fontSize) or 16
+      if 10 + 4 + w + 8 > 4.5 * em => n.style.width = "#{Math.ceil(10 + 4 + w + 8)}px"
+
+    # 色條用哪一層的色階 ( 見 draw-scale )
+    scale-of: ->
+      units = @local.units!
+      vonly = units.length and units.every(-> it.level == \village)
+      lv = if @cfg.village.domain != \shared and (vonly or @local.focus!) => @geo.villages.0
+      else @geo.towns.0
+      @dom-of(lv).scale
+
+    # 色條的刻度字 ( 最小、中間、最大 )
+    scale-texts: ->
+      s = @local.scale-of!
+      if !s => return []
+      f = format.from(@cfg.legend.format or '.3s')
+      unit = (@binding.value or {}).unit or ''
+      val = (t) ->
+        x = if !s.div => s.tlo + (s.thi - s.tlo) * t
+        else if t < 0.5 => s.tlo + (s.tc - s.tlo) * t * 2
+        else s.tc + (s.thi - s.tc) * (t - 0.5) * 2
+        s.inv x
+      [0 0.5 1].map (t) -> "#{f val(t)}#{if t == 1 => unit else ''}"
+
     draw-scale: ->
       g = @g.scale
       g.textContent = ''

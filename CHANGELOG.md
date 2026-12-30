@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.0.3
+
+ - the color bar's cell widens to fit its labels, so long ones ( `2.08MUSD` ) are no longer cut off on the right
+ - maps of one continent or subregion ( `continent/<name>`, `subregion/<name>` ) and zooming into a continent frame only the main body: parts at least a quarter of the largest one, and smaller ones near them. Before, French Guiana ( part of France ) pulled Western Europe out into the Atlantic
+ - `tool/icon.js`: chart icons for @makechart/iconset ( world, continents, subregions, and each continent / subregion except Micronesia and Polynesia, whose islands are too small to draw )
+
 ## v0.0.2
 
  - dependencies: d3-array 3.2.4 and d3-geo 3.1.1 ( same as twmapadv ). 0.0.1 asked for 3.2.5 / 3.1.2, which the site does not serve, so it could not load there

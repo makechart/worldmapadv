@@ -71,6 +71,7 @@ mctest.suite do
     empty: {raw: [], binding: {}}
     world: sample!
     pop: sample fn: population
+    gdp: sample fn: (d) !-> d.binding.value = {key: \GDP, unit: 'M USD'}
     continent: sample kind: \continent
     subregion: sample kind: \subregion
     'continent-rows': sample fn: continent-rows
@@ -95,6 +96,8 @@ mctest.suite do
     * name: "world:extrude", config: {extrude: {enabled: true, rotate: \none}}, data: \world
     * name: "world:bubble", config: {mode: \bubble}, data: \pop
     * name: "world:legend-bottom", config: {legend: {position: \bottom}}, data: \world
+    # 色條的刻度字很長 ( 21.4MM USD ): scale 格子撐開, 不被切掉
+    * name: "world:long-unit", data: \gdp
     * name: "world:click", data: \world, steps: [click(\FRA)]
     * name: "world:click-shift", data: \world, steps: [click(\FRA), click(\DEU, true)]
     # ---- 觀點: 台灣、藏南、克里米亞的歸屬
@@ -126,6 +129,8 @@ mctest.suite do
     * name: "only:africa-zh", block: {level: 'continent/非洲'}, data: \africa, steps: [matched(50)]
     * name: "only:oceania", block: {level: 'continent/Oceania'}
     * name: "only:eastern-asia", block: {level: 'subregion/Eastern Asia'}, config: {pov: \twn}
+    # 法屬圭亞那 ( 法國的一部分 ) 不在範圍內
+    * name: "only:western-europe", block: {level: 'subregion/Western Europe'}
     * name: "only:europe-bubble", block: {level: 'continent/Europe'}, config: {mode: \bubble}, data: \europe
 
     # 樣式
